@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">raiyan</a>
+            </div>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="pendidikan.html">Pendidikan</a></li>
+                <li><a href="pengalaman.html">Pengalaman</a></li>
+                <li><a href="kontak.html" class="active">Kontak</a></li>
+                <li><a href="artikel.php">Artikel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="kontak">
+            <div class="container">
+                <h2 class="section-title">Hubungi Saya</h2>
+                <div class="kartu">
+                    <p class="kontak-subtitle">
+                        Punya proyek menarik atau sekadar ingin traktir kopi? Jangan ragu hubungi saya!
+                    </p>
+                    <div class="kontak-info">
+                        <div class="form-kartu">
+                            <p>Email: ratriyuliyanti07@gmail.com</p>
+                            <form action="send_email.php" method="post" enctype="text/plain">
+                                <label>Nama:</label><br>
+                                <input type="text" name="nama"><br><br>
+                              
+                                <label>Pesan:</label><br>
+                                <textarea name="pesan" rows="5"></textarea><br><br>
+                              
+                                <input type="submit" value="Kirim Pesan">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 raiyan. Dibuat dengan &hearts;</p>
+        </div>
+    </footer>
+
+    <div id="message-notification" style="text-align: center; margin-top: 10px; font-weight: bold;"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const status = urlParams.get('status');
+            const messageDiv = document.getElementById('message-notification');
+
+            if (status === 'success') {
+                messageDiv.style.color = 'green';
+                messageDiv.innerText = 'Pesan Anda berhasil terkirim!';
+            } else if (status === 'error') {
+                messageDiv.style.color = 'red';
+                messageDiv.innerText = 'Gagal mengirim pesan. Silakan coba lagi nanti.';
+            }
+
+            // Clear the message after some time and remove status from URL
+            if (status) {
+                setTimeout(() => {
+                    messageDiv.innerText = '';
+                    history.replaceState({}, document.title, window.location.pathname);
+                }, 5000); // Message disappears after 5 seconds
+            }
+        });
+    </script>
+</body>
+</html>

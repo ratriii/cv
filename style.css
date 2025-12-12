@@ -1,0 +1,392 @@
+/* ===== Pengaturan Global ===== */
+:root {
+    --yellow-bg: rgba(253, 255, 91, 0.56); /* Kuning Kustom */
+    --dark-blue: #003566; /* Biru Tua untuk Teks dan Tombol */
+    --action-red: #d90429; /* Merah untuk Hover Tombol */
+    --action-red-rgb: 217, 4, 41; /* Nilai RGB dari --action-red */
+    --card-white: #ffffff; /* Putih untuk Kartu */
+    --text-gray: #575757;
+    --font-body: 'Poppins', sans-serif;
+    --font-heading: 'Fredoka One', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.7;
+    background-color: var(--yellow-bg);
+    color: var(--dark-blue);
+    text-align: center; /* Membuat semua teks center secara default */
+}
+
+a {
+    color: var(--dark-blue);
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 960px;
+    margin: auto;
+    padding: 2rem;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    color: var(--dark-blue);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--dark-blue);
+    color: var(--card-white);
+    padding: 1rem 2rem;
+    border-radius: 50px; /* Tombol bulat lucu */
+    font-weight: 700;
+    font-size: 1rem;
+    border: 3px solid var(--dark-blue);
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+.btn:hover {
+    background: var(--action-red);
+    border-color: var(--action-red);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.3);
+}
+
+/* ===== Header & Navigasi ===== */
+header {
+    background: var(--card-white);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    width: 90%;
+    margin: 0 auto;
+}
+
+nav .logo a {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark-blue);
+}
+
+nav ul {
+    display: flex;
+}
+
+nav ul li a {
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-gray);
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--dark-blue);
+}
+
+nav ul li a.active {
+    color: var(--action-red);
+    font-weight: 700;
+}
+
+/* ===== Halaman-Halaman (Sections) ===== */
+section {
+    padding: 4rem 0;
+}
+
+/* Beranda */
+.beranda-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 2rem;
+}
+
+.beranda-text h1 {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    margin: 0.5rem 0;
+    color: var(--dark-blue);
+}
+
+.beranda-text p {
+    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.beranda-img img {
+    max-width: 300px;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    border: 10px solid var(--card-white);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.4s ease;
+}
+
+.beranda-img img:hover {
+    transform: scale(1.05) rotate(3deg);
+}
+
+/* Kartu Umum (untuk semua halaman) */
+.kartu {
+    background: var(--card-white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    text-align: left;
+    border: 4px solid var(--dark-blue);
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kartu:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.form-kartu {
+    background: rgba(255, 255, 102, 0.7); /* Kuning agak transparan */
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: left;
+    border: 2px solid var(--dark-blue);
+    margin-bottom: 2rem;
+}
+
+.form-kartu label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--dark-blue);
+}
+
+.form-kartu input[type="text"],
+.form-kartu textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--dark-blue);
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.8); /* Latar belakang input sedikit transparan */
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.form-kartu input[type="text"]:focus,
+.form-kartu textarea:focus {
+    border-color: var(--action-red);
+    box-shadow: 0 0 8px rgba(var(--action-red-rgb), 0.3); /* Tambahkan shadow saat focus */
+    outline: none;
+}
+
+.form-kartu textarea {
+    resize: vertical; /* Memungkinkan perubahan ukuran vertikal */
+    min-height: 100px;
+}
+
+.form-kartu input[type="submit"] {
+    display: inline-block;
+    background: var(--dark-blue);
+    color: var(--card-white);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    margin-top: 10px;
+}
+
+.form-kartu input[type="submit"]:hover {
+    background: var(--action-red);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* ===== Header & Navigasi ===== */
+
+.kartu h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--dark-blue);
+}
+
+.kartu h4 {
+    font-size: 1.2rem;
+    color: var(--action-red);
+    margin-top: 0.5rem;
+}
+
+.kartu .tahun {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* Grid untuk Pendidikan & Pengalaman */
+.pendidikan-grid, .pengalaman-grid, .kursus-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.keahlian-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.progress-bar {
+    background-color: #eee;
+    border-radius: 10px;
+    height: 20px;
+    width: 100%;
+}
+
+.progress {
+    background-color: var(--dark-blue);
+    border-radius: 10px;
+    height: 100%;
+    width: 0;
+    transition: width 0.5s ease-in-out;
+}
+
+/* Halaman Profil Spesifik */
+.profil-content.kartu {
+    display: flex;
+    flex-direction: column; /* Mengubah tata letak menjadi atas-bawah */
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.profil-foto-kecil img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 10px solid var(--card-white);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+
+/* Halaman Kontak */
+#kontak .kartu {
+    text-align: center;
+}
+
+.kontak-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.kontak-info ul li {
+    margin: 1rem 0;
+    font-size: 1.2rem;
+}
+.kontak-info ul li strong {
+    color: var(--dark-blue);
+}
+
+/* Footer */
+footer {
+    background: var(--dark-blue);
+    color: var(--card-white); /* Diubah agar kontras dengan background biru */
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+
+.search-container {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.search-container input[type="text"] {
+    padding: 0.8rem;
+    width: 60%;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    font-size: 1rem;
+}
+
+.search-container button {
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    border: none;
+    background-color: var(--dark-blue);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-container button:hover {
+    background-color: var(--action-red);
+}
+
+/* ===== Responsif ===== */
+@media(max-width: 768px) {
+    nav {
+        flex-direction: column;
+        height: auto;
+        padding: 1rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+        margin-top: 1rem;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .beranda-text h1 {
+        font-size: 3rem;
+    }
+
+    .beranda-img img {
+        max-width: 200px;
+    }
+
+    .profil-content.kartu {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .artikel-grid, .keahlian-grid {
+        grid-template-columns: 1fr;
+    }
+}
